@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة التميز | اختبار اللغة العربية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap');
+
+:root{
+ --navy:#12243d;--blue:#244f80;--gold:#c9a45c;
+ --green:#168568;--text:#1c2c43;--muted:#7b8798;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:#f2f5f9;color:var(--text)}
+button,input{font-family:inherit}
+button{border:0;cursor:pointer;border-radius:11px;padding:12px 21px;font-size:14px;font-weight:800;transition:.2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.04)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:var(--blue);color:white}
+.secondary{background:#edf2f8;color:#25496f}
+.goldbtn{background:var(--gold);color:#211b10}
+.greenbtn{background:var(--green);color:white}
+.danger{background:#fff0ef;color:#b83a36}
+header{
+ background:linear-gradient(125deg,#10233c,#234e7b 70%,#326b99);
+ color:white;padding:32px 15px 38px;text-align:center;position:relative;overflow:hidden
+}
+header:before,header:after{
+ content:"";position:absolute;width:230px;height:230px;
+ border:1px solid #ffffff20;border-radius:50%
+}
+header:before{top:-140px;right:-50px}
+header:after{bottom:-180px;left:-50px}
+.brand{display:inline-block;border:1px solid #d9bc7c88;color:#f2dba9;border-radius:30px;padding:5px 19px;font-size:12px}
+header h1{font-size:clamp(24px,4vw,36px);margin:13px 0 5px;font-weight:900}
+header p{color:#d7e4f2;margin:0;font-size:15px}
+nav{display:flex;justify-content:center;gap:10px;padding:15px;background:white;box-shadow:0 4px 20px #152d4b0a;position:sticky;top:0;z-index:5}
+nav button{background:#edf2f8;color:#36516e}
+nav button.active{background:var(--navy);color:white}
+main{max-width:1000px;margin:32px auto;padding:0 16px}
+.card{background:white;border:1px solid #e8edf3;border-radius:21px;padding:27px;box-shadow:0 12px 35px #1837550a;margin-bottom:22px}
+.hidden{display:none!important}
+h2{margin-top:0;color:var(--navy);font-weight:900}
+.muted{color:var(--muted);font-size:14px}
+.welcome{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:center}
+.welcome-art{background:linear-gradient(145deg,#eaf1f8,#f8f5ec);border-radius:17px;padding:25px;text-align:center;color:#244b74;min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.welcome-art .symbol{font-size:48px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.info{background:#f5f8fc;border-radius:13px;padding:15px;text-align:center;font-size:13px;color:#566a82}
+.info strong{display:block;color:#244d78;font-size:19px}
+input{display:block;width:100%;padding:15px;border:1px solid #dce3ec;border-radius:12px;font-size:16px;outline:none;background:#fbfcfe;margin:9px 0 18px}
+input:focus{border-color:#5482b5;box-shadow:0 0 0 3px #2563eb12}
+.startbtn{width:100%;padding:15px;font-size:16px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.level{padding:7px 15px;border-radius:30px;background:#eaf2fb;color:#244e7b;font-size:13px;font-weight:800}
+.level.l2{background:#eaf6f1;color:#19765a}
+.level.l3{background:#fff3e4;color:#9a641c}
+.level.l4{background:#f2eefa;color:#704b9a}
+.counter{font-size:13px;color:#78869a;font-weight:bold}
+.progress{height:9px;background:#e9eef4;border-radius:20px;margin:18px 0 24px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#c5a05a,#2d6a9c);transition:.3s}
+.question{font-size:21px;line-height:2;font-weight:800;margin:20px 0}
+.verse{background:#faf7ef;border:1px solid #eee3c9;border-right:4px solid var(--gold);border-radius:13px;padding:17px 20px;font-family:'Amiri',serif;font-size:23px;line-height:2;text-align:center;color:#594525;margin:17px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{border:1px solid #dfe6ef;border-radius:13px;padding:15px;cursor:pointer;line-height:1.8;display:flex;align-items:center;gap:12px;transition:.18s;background:white}
+.option:hover{border-color:#8da9c9;background:#f7faff}
+.option.selected{border:2px solid #2b639a;background:#edf5ff}
+.option .letter{width:32px;height:32px;border-radius:9px;background:#eef2f7;color:#365879;display:grid;place-items:center;flex-shrink:0;font-weight:900}
+.option.selected .letter{background:#2b639a;color:white}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:27px}
+.feedback{font-size:13px;color:#738197;margin-top:15px}
+.review-wrap{margin-top:25px}
+.review-item{border:1px solid #e4eaf1;border-right:4px solid #b94a48;border-radius:13px;padding:16px;margin:12px 0;background:#fffafa}
+.review-item h3{margin:0 0 10px;color:#263f5e;font-size:16px}
+.review-line{line-height:1.9;margin:5px 0;font-size:14px}
+.review-wrong{color:#b33d38;font-weight:800}
+.review-correct{color:#147456;font-weight:800}
+.review-explain{background:#f1f6fb;padding:10px 13px;border-radius:9px;margin-top:9px;line-height:1.9;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stat{background:#f3f7fb;padding:19px;border-radius:15px;border:1px solid #e8eef5}
+.stat span{font-size:13px;color:#718198}
+.stat strong{display:block;font-size:27px;color:#244e7b;margin-top:5px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{text-align:right;padding:13px;border-bottom:1px solid #e9edf2}
+th{background:#f3f6fa;color:#425c79;font-size:13px}
+td{font-size:14px}
+.empty{text-align:center;color:#8996a7;padding:30px}
+.admin-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.question-analysis{display:grid;gap:13px;margin-top:18px}
+.analysis-item{border:1px solid #e3eaf2;border-radius:14px;padding:17px;margin:10px 0;background:#fff;line-height:2}
+.analysis-item h3{color:#244e7b;margin-top:0}
+.analysis-track{height:10px;border-radius:20px;background:#edf1f5;overflow:hidden;margin:10px 0}
+.analysis-fill{height:100%;background:linear-gradient(90deg,#d9a34c,#bf5147);border-radius:20px}
+.analysis-status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.status-high{background:#ffeded;color:#b33d38}
+.status-mid{background:#fff5e5;color:#96621c}
+.status-low{background:#eaf7f0;color:#147456}
+.certificate-wrap{padding:12px;background:#f5f1e8;border-radius:18px;margin-top:22px}
+#certificate{position:relative;overflow:hidden;min-height:540px;padding:37px 30px;background:radial-gradient(circle at center,#fffefa 0%,#fffdf5 70%,#f9f0dc 100%);border:8px double #b99145;outline:1px solid #b99145;outline-offset:-17px;text-align:center;color:#243d5b}
+#certificate:before,#certificate:after{content:"✦";position:absolute;color:#c4a15d;font-size:38px}
+#certificate:before{top:22px;right:30px}
+#certificate:after{bottom:22px;left:30px}
+.cert-top{font-size:13px;color:#98753b;letter-spacing:2px;font-weight:bold}
+.cert-emblem{width:75px;height:75px;border-radius:50%;border:2px solid #c4a15d;margin:13px auto;display:grid;place-items:center;font-size:35px;background:#fffaf0}
+.cert-heading{font-family:'Amiri',serif;font-size:42px;color:#173b62;margin:8px 0 0}
+.cert-sub{color:#a17c39;font-weight:bold;font-size:19px;margin:0}
+.cert-line{width:110px;height:2px;background:#c5a15d;margin:16px auto}
+.cert-text{font-family:'Amiri',serif;font-size:22px;margin:12px 0}
+.cert-name{font-size:34px;font-weight:900;color:#a07831;margin:10px auto;padding:4px 15px;display:inline-block;border-bottom:2px solid #c6a35e;min-width:230px}
+.cert-detail{font-size:17px;line-height:2;margin:15px 0}
+.cert-score{font-size:27px;color:#173f67;font-weight:900}
+.cert-bottom{display:flex;justify-content:space-around;gap:15px;margin-top:33px;flex-wrap:wrap}
+.signature{min-width:150px;font-size:13px;color:#52647b}
+.signature b{display:block;border-top:1px solid #c5a15d;padding-top:8px;margin-top:26px}
+.seal{width:83px;height:83px;border:2px solid #c3a05d;border-radius:50%;display:grid;place-items:center;color:#a37c37;font-size:12px;font-weight:900;transform:rotate(-10deg);background:#fff9e9}
+footer{text-align:center;padding:25px;color:#8b96a5;font-size:12px}
+@media(max-width:650px){
+ .welcome{grid-template-columns:1fr}.welcome-art{min-height:120px}
+ .info-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}
+ .question{font-size:18px}.card{padding:19px}
+ #certificate{padding:32px 20px;min-height:500px}
+ .cert-heading{font-size:34px}.cert-name{font-size:27px}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body{background:white}
+ body *{visibility:hidden!important}
+ #certificate,#certificate *{visibility:visible!important}
+ .certificate-wrap{position:absolute;inset:0;padding:0;margin:0;background:white;border-radius:0}
+ #certificate{position:absolute;inset:0;width:100%;height:100%;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">منصة التميز التعليمية</div>
+ <h1>اختبار اللغة العربية</h1>
+ <p>الصف الثامن · الموضوع الأول · آيات من سورة الفرقان</p>
+</header>
+
+<nav>
+ <button id="studentTab" class="active" onclick="showPage('student')">بوابة الطالب</button>
+ <button id="teacherTab" onclick="showPage('teacher')">بوابة المعلم</button>
+</nav>
+
+<main>
+<section id="studentPage">
+
+<div id="start" class="card">
+ <div class="welcome">
+  <div>
+   <div class="level">اختبار إلكتروني تفاعلي</div>
+   <h2 style="font-size:26px;margin-top:15px">أهلاً بك في رحلة التميز!</h2>
+   <p class="muted" style="line-height:2">اختبر معلوماتك، وأظهر مهاراتك في الفهم والاستيعاب والقواعد والإملاء. اقرأ كل سؤال جيدًا واختر الإجابة الصحيحة.</p>
+  </div>
+  <div class="welcome-art">
+   <div class="symbol">📚</div><b>بالعلم نرتقي</b>
+   <small>خطوة نحو التفوق والنجاح</small>
+  </div>
+ </div>
+ <div class="info-grid">
+  <div class="info"><strong>20</strong>سؤالًا</div>
+  <div class="info"><strong>4</strong>مستويات</div>
+  <div class="info"><strong>20</strong>درجة</div>
+ </div>
+ <label for="studentName"><b>اسم الطالب الثلاثي</b></label>
+ <input id="studentName" maxlength="100" placeholder="اكتب اسمك هنا">
+ <button class="primary startbtn" onclick="startQuiz()">ابدأ الاختبار الآن ←</button>
+</div>
+
+<div id="quiz" class="card hidden">
+ <div class="quiz-top">
+  <span id="level" class="level"></span>
+  <span id="counter" class="counter"></span>
+ </div>
+ <div class="progress"><div id="bar" class="bar"></div></div>
+ <div id="verse" class="verse hidden"></div>
+ <div id="question" class="question"></div>
+ <div id="options" class="options"></div>
+ <div class="quiz-actions">
+  <button class="secondary" id="prev" onclick="previousQuestion()">السابق</button>
+  <button class="primary" id="next" onclick="nextQuestion()">التالي</button>
+ </div>
+ <div id="feedback" class="feedback"></div>
+</div>
+
+<div id="result" class="card hidden">
+ <h2>🎉 أحسنت! لقد أكملت الاختبار</h2>
+ <p id="scoreText" class="muted"></p>
+ <div id="review" class="review-wrap"></div>
+ <div class="certificate-wrap">
+  <div id="certificate">
+   <div class="cert-top">منصة التميز التعليمية</div>
+   <div class="cert-emblem">🏆</div>
+   <h1 class="cert-heading">شهادة تقدير</h1>
+   <p class="cert-sub">وَفَوْقَ كُلِّ ذِي عِلْمٍ عَلِيمٌ</p>
+   <div class="cert-line"></div>
+   <p class="cert-text">تُمنح هذه الشهادة بكل فخر واعتزاز إلى الطالب</p>
+   <div class="cert-name" id="certName"></div>
+   <p class="cert-detail">تقديرًا لتميزه وإتمامه اختبار اللغة العربية<br>الصف الثامن · الموضوع الأول</p>
+   <div class="cert-score" id="certScore"></div>
+   <div id="certPercent" style="color:#a17c39;font-weight:bold"></div>
+   <p class="cert-detail">مع أطيب الأمنيات بدوام التفوق والنجاح</p>
+   <div class="cert-bottom">
+    <div class="signature">معلم المادة<b>التوقيع</b></div>
+    <div class="seal">تميز<br>وإبداع</div>
+    <div class="signature">التاريخ<b id="certDate"></b></div>
+   </div>
+  </div>
+ </div>
+ <br>
+ <button class="goldbtn" onclick="window.print()">طباعة الشهادة</button>
+ <button class="secondary" onclick="location.reload()">اختبار جديد</button>
+</div>
+</section>
+
+<section id="teacherPage" class="hidden">
+ <div id="teacherLogin" class="card">
+  <div class="brand" style="background:#edf3fa;color:#254e79;border:0">منطقة المعلم الخاصة</div>
+  <h2 style="margin-top:18px">تسجيل دخول المعلم</h2>
+  <p class="muted">هذه المنطقة مخصصة لمتابعة أداء الطلاب ونتائجهم.</p>
+  <label>كلمة المرور</label>
+  <input id="teacherPassword" type="password" placeholder="أدخل كلمة المرور">
+  <button class="primary" onclick="teacherLogin()">دخول لوحة التحكم</button>
+  <p id="loginMessage" class="muted"></p>
+ </div>
+
+ <div id="dashboard" class="hidden">
+  <div class="card">
+   <div class="admin-title">
+    <div><h2>لوحة متابعة الطلاب</h2><p class="muted">ملخص أداء الطلاب في الاختبار</p></div>
+    <button class="secondary" onclick="teacherLogout()">تسجيل الخروج</button>
+   </div>
+   <div class="stats">
+    <div class="stat"><span>عدد الطلاب</span><strong id="count">0</strong></div>
+    <div class="stat"><span>متوسط الدرجات</span><strong id="average">0%</strong></div>
+    <div class="stat"><span>أعلى درجة</span><strong id="highest">0</strong></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="admin-title">
+    <h2>سجل نتائج الطلاب</h2>
+    <div>
+     <button class="primary" onclick="showResults()">تحديث</button>
+     <button class="greenbtn" onclick="exportCSV()">تصدير CSV</button>
+     <button class="danger" onclick="clearResults()">مسح النتائج</button>
+    </div>
+   </div>
+   <div class="tablewrap">
+    <table>
+     <thead><tr><th>اسم الطالب</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr></thead>
+     <tbody id="results"></tbody>
+    </table>
+   </div>
+   <p id="emptyMessage" class="empty"></p>
+  </div>
+
+  <div class="card">
+   <h2>📊 تحليل الأسئلة ونقاط الضعف</h2>
+   <p class="muted">يعرض هذا التقرير الأسئلة التي أخطأ فيها الطلاب، ويرتبها من الأكثر خطأً إلى الأقل؛ ليساعد المعلم على تحديد ما يحتاج إلى إعادة شرح.</p>
+   <div id="questionAnalysis" class="question-analysis"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>منصة التميز التعليمية · اختبار اللغة العربية · الصف الثامن</footer>
+
+<script>
+const questions=[
+{l:1,area:"فهم واستيعاب",q:"ما الصفة التي بدأ بها الله تعالى وصف عباد الرحمن؟",v:"وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا",o:["التواضع والسكينة","كثرة المال","القوة الجسدية","حب الظهور"],a:0},
+{l:1,area:"فهم واستيعاب",q:"كيف يتصرف عباد الرحمن إذا خاطبهم الجاهلون بسوء؟",v:"وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا",o:["يردون بالإساءة","يقولون كلامًا طيبًا ويسلمون","يدخلون في شجار","يسخرون منهم"],a:1},
+{l:1,area:"ثروة لغوية",q:"ما معنى كلمة «هونًا» في سياق الآية؟",v:"الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا",o:["بسرعة","بغضب","برفق وتواضع","بتكبر"],a:2},
+{l:1,area:"فهم واستيعاب",q:"ماذا يفعل عباد الرحمن في الليل كما تصفهم الآيات؟",v:"وَالَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا",o:["يقضونه في اللهو","ينامون طوال الليل","يسافرون","يقضونه في العبادة والصلاة"],a:3},
+{l:1,area:"فهم واستيعاب",q:"ما الدعاء الذي يردده عباد الرحمن طلبًا للنجاة؟",v:"رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ",o:["طلب النجاة من عذاب جهنم","طلب كثرة المال","طلب الشهرة","طلب القوة"],a:0},
+
+{l:2,area:"فهم واستيعاب",q:"ما الدلالة التربوية في رد عباد الرحمن على الجاهلين بسلام؟",o:["العجز عن الرد","الحلم وضبط النفس","الخوف من الناس","الرغبة في الانتقام"],a:1},
+{l:2,area:"فهم واستيعاب",q:"ما الصفتان اللتان تجمعهما الآية: «والذين إذا أنفقوا لم يسرفوا ولم يقتروا»؟",v:"وَالَّذِينَ إِذَا أَنْفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا",o:["الكرم والتبذير","البخل والحرص","الاعتدال والتوازن","الزهد وترك العمل"],a:2},
+{l:2,area:"ثروة لغوية",q:"ما المقصود بكلمة «يقتروا» في سياق الإنفاق؟",o:["ينفقوا بسخاء","يساعدوا المحتاج","يدخروا للمستقبل","يبخلوا ويضيقوا في الإنفاق"],a:3},
+{l:2,area:"قيمة مستفادة",q:"أي موقف يطبق قيمة الاعتدال في الإنفاق؟",o:["يشتري الإنسان حاجته دون إسراف أو بخل","ينفق ماله كله في يوم واحد","يمتنع عن مساعدة المحتاج","يشتري ما لا يحتاج إليه"],a:0},
+{l:2,area:"قواعد نحوية",q:"في جملة «يقرأ الطالب القرآن»، ما الفاعل؟",o:["يقرأ","الطالب","القرآن","الجملة كلها"],a:1},
+
+{l:3,area:"تحليل واستنتاج",q:"ما العلاقة بين التواضع في التعامل والعبادة في الليل في صفات عباد الرحمن؟",o:["كل منهما منفصل عن الآخر","العبادة أهم من الأخلاق دائمًا","الإيمان الصادق يظهر في العبادة والسلوك معًا","التواضع يمنع العبادة"],a:2},
+{l:3,area:"تحليل واستنتاج",q:"ما الاستنتاج الأدق من اجتماع صفات عباد الرحمن في الآيات؟",o:["صلاح الإنسان يقتصر على العبادة","الأخلاق لا تؤثر في المجتمع","الإنفاق هو الصفة الوحيدة المهمة","الإيمان منهج متكامل يشمل العبادة والأخلاق والمعاملة"],a:3},
+{l:3,area:"قواعد نحوية",q:"في جملة «كرّم المديرُ المعلمينَ»، ما علامة رفع الفاعل؟",o:["الضمة الظاهرة","الألف","الواو","الياء"],a:0},
+{l:3,area:"قواعد نحوية",q:"أي جملة اشتملت على فاعل ضمير مستتر؟",o:["حضر المعلم مبكرًا","أحافظ على وقتي","نجح الطالبان","كرّم المدير المتفوقين"],a:1},
+{l:3,area:"إملاء",q:"أي الكلمات الآتية كُتبت همزتها المتوسطة على ألف كتابة صحيحة؟",o:["بيأة","مسأله","مسألة","مروءة"],a:2},
+
+{l:4,area:"تحليل وتطبيق",q:"قرأ طالب قوله تعالى: «والذين لا يشهدون الزور». أي سلوك يوافق دلالة الآية؟",v:"وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ",o:["ينقل خبرًا دون التأكد منه","يجامل شخصًا في شهادة كاذبة","يشارك في نشر إشاعة","يرفض الكذب والشهادة الباطلة"],a:3},
+{l:4,area:"قواعد نحوية",q:"في جملة «قدم العالمان بحثًا نافعًا»، ما إعراب كلمة «العالمان»؟",o:["فاعل مرفوع وعلامة رفعه الألف لأنه مثنى","مبتدأ مرفوع بالضمة","مفعول به منصوب بالياء","فاعل مرفوع بالواو"],a:0},
+{l:4,area:"قواعد نحوية",q:"في جملة «تشارك الفتيات في خدمة الوطن»، ما علامة رفع الفاعل؟",o:["الألف","الضمة","الواو","الفتحة"],a:1},
+{l:4,area:"إملاء وتطبيق",q:"أي جملة تضبط قاعدة كتابة الهمزة المتوسطة على ألف ضبطًا صحيحًا؟",o:["سُئِل الطالب عن واجبه","هذه بيأة جميلة","قرأنا مسألة مفيدة","هذا مؤمن صادق"],a:2},
+{l:4,area:"تفكير ناقد",q:"أي عبارة تمثل الفهم الأعمق لصفات عباد الرحمن؟",o:["صلاح الإنسان يظهر في مظهره فقط","العبادة لا ترتبط بالمعاملة","الإنفاق وحده يكفي لتحقيق التقوى","صلاح الإنسان يجمع إخلاص العبادة وحسن الخلق واستقامة السلوك"],a:3}
+];
+
+const explanations=[
+"الآية تصف عباد الرحمن بالتواضع والسكينة؛ فهم يمشون دون تكبر أو خيلاء.",
+"المقصود مقابلة الجهل بالحلم والكلام الطيب، لا الإساءة أو الشجار.",
+"هونًا تعني برفق وسكينة وتواضع، وهي صفة في مشية عباد الرحمن.",
+"توضح الآية أنهم يحيون جزءًا من الليل في الصلاة والعبادة.",
+"الدعاء الوارد في الآية هو طلب صرف عذاب جهنم والنجاة منه.",
+"الرد بسلام يدل على الحلم وضبط النفس والابتعاد عن مجاراة الجاهل.",
+"الآية تدعو إلى التوازن؛ فلا إسراف في الإنفاق ولا بخل وتقتير.",
+"يقتروا تعني يضيقوا في النفقة ويبخلوا، وهي عكس الإسراف.",
+"الاعتدال يتحقق بشراء الحاجة والإنفاق بقدر دون تبذير أو بخل.",
+"الطالب هو الذي قام بالفعل (يقرأ)، ولذلك فهو الفاعل المرفوع.",
+"الآيات تجمع بين العبادة وحسن التعامل؛ فالإيمان يظهر في السلوك والعمل.",
+"تعدد الصفات يبين أن الإيمان منهج متكامل يجمع العبادة والأخلاق والمعاملة.",
+"المديرُ هو الفاعل، والفاعل المفرد يُرفع بالضمة الظاهرة.",
+"في (أحافظ) الفاعل ضمير مستتر تقديره أنا، بخلاف الجمل الأخرى التي ظهر فيها الفاعل.",
+"كلمة (مسألة) كُتبت فيها الهمزة المتوسطة على ألف؛ لأنها مفتوحة وما قبلها مفتوح.",
+"رفض الكذب والشهادة الباطلة هو التطبيق العملي لمعنى عدم شهادة الزور.",
+"العالمان فاعل مثنى، وعلامة رفع المثنى الألف.",
+"الفتيات فاعل جمع مؤنث سالم، وعلامة رفعه الضمة.",
+"كلمة (مسألة) هي الصحيحة؛ فالهمزة المتوسطة مفتوحة وما قبلها مفتوح فتكتب على ألف.",
+"صفات عباد الرحمن متكاملة؛ فتشمل إخلاص العبادة وحسن الخلق واستقامة السلوك."
+];
+
+let student="";
+let current=0;
+let answers=Array(questions.length).fill(null);
+let finished=false;
+
+function showPage(page){
+ document.getElementById("studentPage").classList.toggle("hidden",page!=="student");
+ document.getElementById("teacherPage").classList.toggle("hidden",page!=="teacher");
+ document.getElementById("studentTab").classList.toggle("active",page==="student");
+ document.getElementById("teacherTab").classList.toggle("active",page==="teacher");
+}
+
+function startQuiz(){
+ student=document.getElementById("studentName").value.trim();
+ if(student.length<3){alert("يرجى كتابة اسم الطالب بصورة صحيحة.");return}
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=questions[current];
+ const level=document.getElementById("level");
+ level.textContent=["","المستوى الأول · سهل","المستوى الثاني · متوسط","المستوى الثالث · صعب","المستوى الرابع · متقدم"][q.l];
+ level.className="level"+(q.l===2?" l2":q.l===3?" l3":q.l===4?" l4":"");
+ document.getElementById("counter").textContent="السؤال "+(current+1)+" من "+questions.length+" · "+q.area;
+ document.getElementById("bar").style.width=((current+1)/questions.length*100)+"%";
+
+ const verse=document.getElementById("verse");
+ verse.textContent=q.v||"";
+ verse.classList.toggle("hidden",!q.v);
+ document.getElementById("question").textContent=q.q;
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q.o.forEach((option,i)=>{
+  const div=document.createElement("div");
+  div.className="option"+(answers[current]===i?" selected":"");
+  const letter=document.createElement("span");
+  letter.className="letter";
+  letter.textContent=["أ","ب","ج","د"][i];
+  const text=document.createElement("span");
+  text.textContent=option;
+  div.append(letter,text);
+  div.onclick=()=>{
+   if(finished)return;
+   answers[current]=i;
+   showQuestion();
+  };
+  box.appendChild(div);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").textContent=current===questions.length-1?"إنهاء الاختبار":"السؤال التالي ←";
+ document.getElementById("feedback").textContent=answers[current]===null?"اختر إجابة واحدة للمتابعة.":"تم حفظ إجابتك.";
+}
+
+function previousQuestion(){
+ if(current>0){current--;showQuestion()}
+}
+
+function nextQuestion(){
+ if(answers[current]===null){
+  alert("اختر إجابة قبل الانتقال إلى السؤال التالي.");
+  return;
+ }
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  finishQuiz();
+ }
+}
+
+function finishQuiz(){
+ if(finished)return;
+ if(answers.some(a=>a===null)){
+  alert("يرجى الإجابة عن جميع الأسئلة.");
+  return;
+ }
+ finished=true;
+ const score=answers.reduce((sum,a,i)=>sum+(a===questions[i].a?1:0),0);
+ const percent=Math.round(score/questions.length*100);
+
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("scoreText").textContent="حصلت على "+score+" من "+questions.length+" درجات.";
+ showAnswerReview();
+
+ document.getElementById("certName").textContent=student;
+ document.getElementById("certScore").textContent=score+" من "+questions.length;
+ document.getElementById("certPercent").textContent="النسبة المئوية: "+percent+"%";
+ document.getElementById("certDate").textContent=new Date().toLocaleDateString("ar-KW");
+
+ const records=JSON.parse(localStorage.getItem("quizResults")||"[]");
+ records.push({
+  name:student,
+  score:score,
+  total:questions.length,
+  answers:answers.slice(),
+  date:new Date().toLocaleString("ar-KW")
+ });
+ localStorage.setItem("quizResults",JSON.stringify(records));
+}
+
+function showAnswerReview(){
+ const review=document.getElementById("review");
+ const wrong=[];
+ questions.forEach((q,i)=>{
+  if(answers[i]!==q.a)wrong.push({q,i,chosen:answers[i]});
+ });
+
+ if(!wrong.length){
+  review.innerHTML='<div class="review-item" style="border-right-color:#168568;background:#f2faf6"><h3>🌟 ممتاز! جميع إجاباتك صحيحة</h3><p class="review-line">لم تخطئ في أي سؤال. واصل التميز والاجتهاد.</p></div>';
+  return;
+ }
+
+ const labels=["أ","ب","ج","د"];
+ let html='<h2>مراجعة الأخطاء</h2><p class="muted">راجع الأسئلة التي أخطأت فيها، وتعرّف إلى الإجابة الصحيحة وسببها.</p>';
+
+ wrong.forEach(({q,i,chosen})=>{
+  html+='<div class="review-item">'+
+   '<h3>السؤال '+(i+1)+' · '+q.area+'</h3>'+
+   '<div class="review-line">'+q.q+'</div>'+
+   '<div class="review-line review-wrong">إجابتك: '+labels[chosen]+' - '+q.o[chosen]+'</div>'+
+   '<div class="review-line review-correct">الإجابة الصحيحة: '+labels[q.a]+' - '+q.o[q.a]+'</div>'+
+   '<div class="review-explain"><b>التوضيح:</b> '+explanations[i]+'</div>'+
+   '</div>';
+ });
+ review.innerHTML=html;
+}
+
+// كلمة مرور المعلم
+const TEACHER_PASSWORD="2580";
+
+function teacherLogin(){
+ const password=document.getElementById("teacherPassword").value;
+ if(password!==TEACHER_PASSWORD){
+  document.getElementById("loginMessage").textContent="كلمة المرور غير صحيحة.";
+  return;
+ }
+ document.getElementById("teacherLogin").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ showResults();
+}
+
+function teacherLogout(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("teacherLogin").classList.remove("hidden");
+ document.getElementById("teacherPassword").value="";
+}
+
+function showResults(){
+ const records=JSON.parse(localStorage.getItem("quizResults")||"[]");
+ const body=document.getElementById("results");
+ body.innerHTML="";
+
+ records.forEach(r=>{
+  const tr=document.createElement("tr");
+  [r.name,r.score+" / "+r.total,Math.round(r.score/r.total*100)+"%",r.date].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
+
+ document.getElementById("count").textContent=records.length;
+ const avg=records.length?records.reduce((s,r)=>s+r.score/r.total,0)/records.length*100:0;
+ document.getElementById("average").textContent=avg.toFixed(1)+"%";
+ document.getElementById("highest").textContent=records.length?Math.max(...records.map(r=>r.score))+"/20":"0";
+ document.getElementById("emptyMessage").textContent=records.length?"":"لا توجد نتائج مسجلة حتى الآن.";
+
+ renderQuestionAnalysis(records);
+}
+
+// تحليل إجابات جميع الطلاب
+function renderQuestionAnalysis(records){
+ const container=document.getElementById("questionAnalysis");
+ if(!container)return;
+
+ // لا تدخل النتائج القديمة التي لا تحتوي على إجابات محفوظة
+ const usable=records.filter(r=>Array.isArray(r.answers)&&r.answers.length===questions.length);
+
+ if(!usable.length){
+  container.innerHTML='<p class="empty">ستظهر إحصاءات الأسئلة بعد انتهاء الطلاب من الاختبار بهذه النسخة.</p>';
+  return;
+ }
+
+ const labels=["أ","ب","ج","د"];
+ const stats=questions.map((q,index)=>{
+  const wrongRecords=usable.filter(r=>r.answers[index]!==q.a);
+  return {
+   q,index,
+   wrong:wrongRecords.length,
+   total:usable.length,
+   rate:Math.round(wrongRecords.length/usable.length*100),
+   names:wrongRecords.map(r=>r.name)
+  };
+ }).sort((a,b)=>b.rate-a.rate||b.wrong-a.wrong);
+
+ const weak=stats.filter(s=>s.rate>=25);
+ let html='<div class="analysis-item" style="background:#f3f7fb">'+
+  '<h3>ملخص نقاط الضعف</h3>'+
+  '<p>عدد الطلاب الذين دخلوا الاختبار: <b>'+usable.length+'</b></p>'+
+  '<p>عدد الأسئلة التي أخطأ فيها 25% من الطلاب أو أكثر: <b>'+weak.length+'</b></p>'+
+  '<p>ابدأ بمراجعة الأسئلة ذات نسبة الخطأ الأعلى، ثم أعد تقييم الطلاب فيها.</p></div>';
+
+ stats.forEach(item=>{
+  let status,statusClass;
+  if(item.rate>=50){
+   status="أولوية عالية لإعادة الشرح";
+   statusClass="status-high";
+  }else if(item.rate>=25){
+   status="تحتاج إلى مراجعة وتدريب";
+   statusClass="status-mid";
+  }else{
+   status="مستوى جيد - متابعة";
+   statusClass="status-low";
+  }
+
+  html+='<div class="analysis-item">'+
+   '<h3>السؤال '+(item.index+1)+' - '+item.q.area+'</h3>'+
+   '<p>'+item.q.q+'</p>'+
+   '<p><b>عدد الإجابات الخاطئة:</b> '+item.wrong+' من '+item.total+'</p>'+
+   '<p><b>نسبة الخطأ:</b> '+item.rate+'%</p>'+
+   '<div class="analysis-track"><div class="analysis-fill" style="width:'+item.rate+'%"></div></div>'+
+   '<p><b>الإجابة الصحيحة:</b> '+labels[item.q.a]+' - '+item.q.o[item.q.a]+'</p>'+
+   '<p><b>الطلاب الذين أخطؤوا:</b> '+(item.names.length?item.names.join("، "):"لا يوجد")+'</p>'+
+   '<p><b>التوصية:</b> <span class="analysis-status '+statusClass+'">'+status+'</span></p>'+
+   '<p><b>توضيح السؤال:</b> '+explanations[item.index]+'</p>'+
+   '</div>';
+ });
+
+ container.innerHTML=html;
+}
+
+function exportCSV(){
+ const records=JSON.parse(localStorage.getItem("quizResults")||"[]");
+ if(!records.length){alert("لا توجد نتائج لتصديرها.");return}
+
+ const csv="اسم الطالب,الدرجة,النهاية العظمى,التاريخ\n"+
+ records.map(r=>[r.name,r.score,r.total,r.date]
+ .map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");
+
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));
+ link.download="نتائج_اللغة_العربية_الصف_الثامن.csv";
+ link.click();
+ URL.revokeObjectURL(link.href);
+}
+
+function clearResults(){
+ if(!confirm("هل أنت متأكد من مسح جميع نتائج الطلاب؟"))return;
+ localStorage.removeItem("quizResults");
+ showResults();
+}
+</script>
+</body>
+</html>
